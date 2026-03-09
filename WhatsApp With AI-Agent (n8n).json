@@ -1,0 +1,126 @@
+{
+  "name": "WhatsApp With AI-Agent (n8n)",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Answer User Belo Query   {{ $json.chatInput }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "768d759b-6a93-44d6-b576-98cc92d04084",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "62eaf4e6-47d6-4434-859d-ae1ee5ff968a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "AyGSb5g9PQlRvdWt",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "990576647481011",
+        "recipientPhoneNumber": "+923238047545",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        0
+      ],
+      "id": "33dc1f27-adbf-474f-88b4-6dbbae74c50b",
+      "name": "Send message",
+      "webhookId": "7ed8c710-d937-4cd3-bcac-c3bc6eed6c50",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "rwZ34YKjpdcB4RF2",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fb77a78c-e782-41bc-9076-1137c1045b34",
+      "name": "When chat message received",
+      "webhookId": "d5401c87-8521-4df3-83cc-a9fa001906e5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "053e2449-05f1-46bb-afa1-3f679bb033c7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "34e94c97fc6ba04c6473bb61632f1243ccede14f91db9f95a03d194d27837564"
+  },
+  "id": "pKyIZcrVGtsWKS9K",
+  "tags": []
+}
