@@ -1,0 +1,145 @@
+{
+  "name": "Whatsapp Automation (n8n)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "544cee85-fa62-43f0-82b9-2161a0929b78",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1zFiYiv5ylWWyz20uHVbgeJRvOk98wmjIr1QTwUSzWbs",
+          "mode": "list",
+          "cachedResultName": "Data Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zFiYiv5ylWWyz20uHVbgeJRvOk98wmjIr1QTwUSzWbs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zFiYiv5ylWWyz20uHVbgeJRvOk98wmjIr1QTwUSzWbs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1da6ddc6-acf8-416c-b9da-51c0701c801a",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "1spMMUizt0zzvIQ6",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "990576647481011",
+        "recipientPhoneNumber": "={{ $json.PhoneNumber.toString() }}",
+        "textBody": "=Hi, {{ $json.Name }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "2bd6dda9-0e4b-4c24-af4a-14d9569ba5b3",
+      "name": "Send message",
+      "webhookId": "04b6901b-1e6b-456d-9765-5127f95e45b5",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "rwZ34YKjpdcB4RF2",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "990576647481011",
+        "recipientPhoneNumber": "={{ $('Get row(s) in sheet').item.json.PhoneNumber.toString() }}",
+        "template": "hello_world|en_US"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "b2b1cb72-8687-4e37-932d-60bf54b0b319",
+      "name": "Send template",
+      "webhookId": "3cca5813-99c4-4da0-aadf-9db5f8e54b97",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "rwZ34YKjpdcB4RF2",
+          "name": "WhatsApp account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message": {
+      "main": [
+        [
+          {
+            "node": "Send template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "adc132ac-e87e-499c-b09f-c50a90a09ef0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "34e94c97fc6ba04c6473bb61632f1243ccede14f91db9f95a03d194d27837564"
+  },
+  "id": "d4RGAzBDeXCeY5fj",
+  "tags": []
+}
